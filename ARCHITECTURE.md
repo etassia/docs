@@ -82,6 +82,14 @@ construction and versioned with the engine, because the position of every
 node belongs to the reproducibility contract as much as the stroke of
 every edge.
 
+The DIM lane lays out through elkr. The text notations keep their own
+in-crate `elk` port of the elkrb 2.0.1 layered paths
+(`crates/etassia/src/elk` in etassia-rs), because the bytes those paths
+produce are pinned by the golden corpus; the duplication is deliberate
+and bounded to the layered paths the text lanes exercise. New layout
+features — ports, nested graphs, orthogonal routing, edge labels — land
+in elkr and reach the engine through the DIM lane first.
+
 ### 4. The delivery boundary — one ABI, every runtime
 
 The engine exposes three functions — `etassia_render`, `etassia_detect`,
