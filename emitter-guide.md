@@ -122,7 +122,8 @@ artifact.
 
 Two of the pieces in this guide already exist as code. The
 `Etassia::Dim` module in the [etassia](https://github.com/etassia/etassia)
-gem is the DIM 0.1 model on lutaml-model — build a `Dim::Document`, and
+gem is the DIM 0.1 model on lutaml (the gem formerly named lutaml-model) —
+build a `Dim::Document`, and
 `render` serializes it and hands it to the native engine. And the first
 emitter is real: `Lutaml::Xsd::DimExporter` in
 [lutaml-xsd](https://github.com/lutaml/lutaml-xsd) walks a parsed schema
