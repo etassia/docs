@@ -1,0 +1,25 @@
+{
+  "dim": "0.1",
+  "notation": "json-schema",
+  "graph": {
+    "id": "root",
+    "layoutOptions": { "elk.algorithm": "layered", "elk.direction": "RIGHT" },
+    "children": [
+      { "id": "person", "width": 160, "height": 70,
+        "content": [
+          { "kind": "label", "text": "Person", "role": "title" },
+          { "kind": "label", "text": "name: string", "role": "member" },
+          { "kind": "label", "text": "email: string", "role": "member" }
+        ] },
+      { "id": "address", "width": 160, "height": 60,
+        "content": [
+          { "kind": "label", "text": "Address", "role": "title" },
+          { "kind": "label", "text": "city: string", "role": "member" }
+        ] }
+    ],
+    "edges": [
+      { "id": "person-address", "sources": ["person"], "targets": ["address"],
+        "label": { "text": "address" }, "style": "reference" }
+    ]
+  }
+}
