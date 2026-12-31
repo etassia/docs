@@ -11,9 +11,9 @@ ignores so a pipeline can pin expected behaviour.
 |---|---|---|
 | `title` | frontmatter | Rendered title, with Etassia's normal frontmatter validation. |
 | `config.layout` | frontmatter | `elk` selects ELK placement where the diagram type supports `source_placement=`; explicit `layout_engine: :grid` overrides. |
-| `theme` | `%%{init: ...}%%` | Built-in names `default`, `base` (maps to default), `dark`, `light`, `high_contrast`; explicit render `theme:` overrides the directive. |
+| `theme` | `%%{init: ...}%%` or frontmatter `config.theme` | Built-in names `default`, `base`, `dark`, `light`, `high_contrast`, plus Mermaid 13 aliases (`neo`, `classic`, `neutral`, `forest`, `redux*`, `auto`, and dark variants); explicit render `theme:` overrides. |
 | `fontFamily` | `%%{init: ...}%%` (top level or under `config`) | Overrides the render theme's typography font family for that render; the registry theme is not mutated. Class-diagram `fontFamily` retains its existing dedicated path. |
-| `themeVariables` | `%%{init: ...}%%` | Common color keys map onto the per-render theme clone: `primaryColor`/`mainBkg` → node fill, `primaryTextColor`/`textColor` → label text, `lineColor` → edge stroke, `primaryBorderColor` → node stroke, `secondaryColor` → surface, `tertiaryColor` → surface variant, `background` → background, `titleColor`/`titleTextColor` → title text. |
+| `themeVariables` | `%%{init: ...}%%` | Common color keys map onto the per-render theme clone: `primaryColor`/`mainBkg` → node fill, `primaryTextColor`/`textColor` → label text, `lineColor` → edge stroke, `primaryBorderColor`/`nodeBorder` → node stroke, `secondaryColor` → surface, `tertiaryColor` → surface variant, `background`/`edgeLabelBackground` → background, `noteBkgColor` → note fill, `clusterBkg` → group background, `clusterBorder` → border, `titleColor`/`titleTextColor` → title text. |
 | `wrap` | `%%{init: ...}%%` / `%%{wrap}%%` | Sequence-diagram text wrapping. |
 | `mainBranchName` | `%%{init: ...}%%` (`gitGraph`) | Git graph main branch naming. |
 
