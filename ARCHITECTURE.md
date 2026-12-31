@@ -7,9 +7,10 @@ text or as a model — can be drawn as a diagram: laid out by deterministic
 engines, rendered to the same bytes on every runtime, and reproducible for
 as long as the source survives.
 
-Mermaid and PlantUML happen to be the syntax families the engine carries
-today. They are instances, not the definition. The definition is the layer
-beneath them, and this document describes that layer.
+Mermaid, PlantUML, Graphviz DOT and model-derived DIM are the syntax
+families the engine carries today. They are instances, not the definition.
+The definition is the layer beneath them, and this document describes that
+layer.
 
 ## The pipeline
 
@@ -49,10 +50,16 @@ released as such.
 
 The registry is the engine's front door. A notation is any object that
 claims a source, parses it, and names the diagram types it carries; the
-Mermaid and PlantUML families are members, and a new family is a
+Mermaid, PlantUML and DOT families are members, and a new family is a
 registration rather than a change to the engine. Text families are parsed
 by the engine's own grammar artifacts (compiled ahead of time and
-checksummed, so parsing does not drift between deployments).
+checksummed, so parsing does not drift between deployments). Mermaid and
+PlantUML run through their grammar-backed parsers; the DOT notation parses
+the common digraph/graph subset and translates it onto the deterministic
+flowchart engine, documenting its supported subset rather than claiming
+Graphviz layout algorithms. PlantUML and DOT ship as registration-level
+notations and are available through the Ruby reference and the Rust
+runtime.
 
 Model-derived diagrams do not enter as parsers. The authoritative parser
 of a schema family stays where the model lives — lutaml-xsd for XML
@@ -90,14 +97,36 @@ and bounded to the layered paths the text lanes exercise. New layout
 features — ports, nested graphs, orthogonal routing, edge labels — land
 in elkr and reach the engine through the DIM lane first.
 
+`layout_engine` defaults to `:grid` for every diagram type. The
+mermaid-cli reference corpus and the golden byte-parity corpus are
+recorded against the default pipeline, so changing a default would change
+every golden; ELK placement is opt-in via `layout_engine: :elk` for the
+layouts implementing `placement=` (`flowchart`, `class_diagram`,
+`state_diagram`, `er_diagram`, `architecture`, `requirement`,
+`user_journey`, `c4`). A future ELK-default lane must enter as a versioned
+layout change in the version triple rather than silently moving bytes
+inside an existing triple.
+
 ### 4. The delivery boundary — one ABI, every runtime
 
-The engine exposes three functions — `etassia_render`, `etassia_detect`,
-`etassia_free` — plus `etassia_render_dim` for DIM documents, over one C
-ABI. Ruby reaches it through the compiled `etassia-native` gem, Python
-through ctypes, JavaScript through WebAssembly, Rust through the crate.
-Every runtime is first-class; no ecosystem is asked to keep a JavaScript
-or Java sidecar alive to draw a diagram.
+The engine exposes one C ABI: `etassia_render` (with an optional JSON
+render-options argument for notation, theme, layout engine, today and
+verbose), `etassia_detect`, `etassia_free`, `etassia_render_dim` for DIM
+documents, and `etassia_version` / `etassia_version_triple` for the version
+triple. Ruby reaches it through the compiled `etassia-native` gem, Python
+through ctypes, JavaScript through WebAssembly (exports include
+`etassia_render_options`, `etassia_version`, `etassia_version_triple`),
+Rust through the crate. Every runtime is first-class; no ecosystem is asked
+to keep a JavaScript or Java sidecar alive to draw a diagram. Renderers
+emit static SVG Tiny 1.2 (`version="1.2" baseProfile="tiny"`) with
+accessibility metadata (`role="img"`, ARIA references, `<title>`/`<desc>`
+from `accTitle`/`accDescr`) and href anchors for Mermaid click/link actions
+and PlantUML `[[url]]` link text; callbacks are never executed.
+
+The version triple contract is specified in
+[VERSION_TRIPLE.md](VERSION_TRIPLE.md); the 2027 diagram-interchange
+positioning is in [DIAGRAM_INTERCHANGE_2027.md](DIAGRAM_INTERCHANGE_2027.md)
+and the notation coverage policy in [COVERAGE_POLICY.md](COVERAGE_POLICY.md).
 
 ## The repository map
 
