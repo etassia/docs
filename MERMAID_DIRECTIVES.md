@@ -1,0 +1,42 @@
+# Mermaid directives and configuration
+
+Etassia reads the Mermaid preamble using the same split as `Etassia::Source.split`:
+YAML frontmatter, `%%{init: ...}%%` directives, and `%%` comments before the
+diagram body. This page states what the engine honors and what it deliberately
+ignores so a pipeline can pin expected behaviour.
+
+## Supported today
+
+| Setting | Where | Behaviour |
+|---|---|---|
+| `title` | frontmatter | Rendered title, with Etassia's normal frontmatter validation. |
+| `config.layout` | frontmatter | `elk` selects ELK placement where the diagram type supports `source_placement=`; explicit `layout_engine: :grid` overrides. |
+| `theme` | `%%{init: ...}%%` | Built-in names `default`, `base` (maps to default), `dark`, `light`, `high_contrast`; explicit render `theme:` overrides the directive. |
+| `fontFamily` | `%%{init: ...}%%` (top level or under `config`) | Overrides the render theme's typography font family for that render; the registry theme is not mutated. Class-diagram `fontFamily` retains its existing dedicated path. |
+| `themeVariables` | `%%{init: ...}%%` | Common color keys map onto the per-render theme clone: `primaryColor`/`mainBkg` → node fill, `primaryTextColor`/`textColor` → label text, `lineColor` → edge stroke, `primaryBorderColor` → node stroke, `secondaryColor` → surface, `tertiaryColor` → surface variant, `background` → background, `titleColor`/`titleTextColor` → title text. |
+| `wrap` | `%%{init: ...}%%` / `%%{wrap}%%` | Sequence-diagram text wrapping. |
+| `mainBranchName` | `%%{init: ...}%%` (`gitGraph`) | Git graph main branch naming. |
+
+## Deliberately unsupported / bounded
+
+- **`look`** (`handDrawn` / sketch rendering): Etassia's renderers emit static
+  SVG Tiny 1.2 with the current theme families; hand-drawn stroke effects are
+  not implemented and the setting is ignored rather than silently changing
+  colors.
+- **Unlisted `themeVariables`**: only the keys in the table above are mapped.
+  Others are ignored; consumers needing arbitrary palettes should pass a
+  custom Etassia theme (`theme:` hash/theme object) or extend the mapping.
+- **Mermaid 13 theme families** (`neo`, `neo-dark`, `classic`, `redux*`, `auto`):
+  mapping to Etassia built-ins is tracked in the Mermaid 13 theme parity issue.
+- **PlantUML preprocessor/theme constructs**: PlantUML skinparams and its
+  Python preprocessor are separate notation workstreams, not Mermaid
+  directives.
+- **Arbitrary HTML/CSS in labels**: Etassia does not evaluate HTML or CSS;
+  labels are measured and emitted as SVG text.
+
+## Validation
+
+Directive cases participate in the golden corpus where they are valid Mermaid
+sources; Ruby and Rust directive parsing is covered by `theme_config_spec.rb`
+and Rust unit tests. Corpus/reference parity for the larger Mermaid 13
+directive surface is tracked by issues #519/#545 and #543.
