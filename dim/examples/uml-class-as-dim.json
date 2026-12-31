@@ -1,0 +1,25 @@
+{
+  "dim": "0.1",
+  "notation": "uml-class",
+  "graph": {
+    "id": "root",
+    "layoutOptions": { "elk.algorithm": "layered", "elk.direction": "DOWN" },
+    "children": [
+      { "id": "animal", "width": 180, "height": 80,
+        "content": [
+          { "kind": "label", "text": "Animal", "role": "title" },
+          { "kind": "label", "text": "+ name: String", "role": "member" },
+          { "kind": "label", "text": "+ speak(): void", "role": "member" }
+        ] },
+      { "id": "dog", "width": 160, "height": 60,
+        "content": [
+          { "kind": "label", "text": "Dog", "role": "title" },
+          { "kind": "label", "text": "+ bark(): void", "role": "member" }
+        ] }
+    ],
+    "edges": [
+      { "id": "dog-animal", "sources": ["dog"], "targets": ["animal"],
+        "style": "generalization" }
+    ]
+  }
+}
