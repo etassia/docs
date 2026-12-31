@@ -129,6 +129,24 @@ emitter is real: `Lutaml::Xsd::DimExporter` in
 [lutaml-xsd](https://github.com/lutaml/lutaml-xsd) walks a parsed schema
 and produces the document this guide describes.
 
+## Accessibility metadata and figure semantics
+
+DIM content blocks describe what a node shows (`title`, `member`,
+`stereotype`, `note`) and the engine renders accessible static SVG:
+`role="img"` on the document, ARIA references when title/description are
+present, and `<title>`/`<desc>` children. The renderer selects
+`role="img"` deliberately: a static figure has one accessible name and
+description, which matches how standards documents and PDF pipelines
+consume figures; it flattens child shapes for assistive technology, so
+explorable/interactive diagrams are a different contract.
+
+Emitters should carry accessible names and descriptions through the
+figure metadata/title path rather than injecting raw SVG or HTML. Link
+metadata is emitted as href anchors for Mermaid click/link actions and
+PlantUML `[[url]]` link text; callbacks are never executed. Keep
+figure metadata alongside the DIM content blocks so publishing pipelines
+can map it into document semantic XML.
+
 ## The styling boundary
 
 The emitter carries no colors, fonts, or pixel choices. The semantic edge
