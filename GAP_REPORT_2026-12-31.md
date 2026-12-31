@@ -10,7 +10,23 @@ DOT + DIM in one engine, SVG Tiny 1.2 / Metanorma conformance, and
 accessible static SVG with no browser, JVM or JS evaluation in the render
 path.
 
-## Recently completed
+## Update — release train and issue closure (2027-01-01)
+
+- Released and registry-verified: etassia 0.1.4 (RubyGems), etassia-native
+  0.1.3 (RubyGems), etassia 0.2.2 (crates.io), etassia 0.1.2 (PyPI with
+  audit), etassia 0.1.4 (npm). Ruby CI fast-lane/full-lane green on main
+  `0bbeb76d`.
+- Closed verified issues: #517 accessibility/links, #550 MCP + skill,
+  #551 GitHub Action, #552 security posture, #554 PlantUML Python preprocessor,
+  #557 `--dump-dim`, #558 SVG 2 readiness, #561 cross-runtime parity,
+  #562 release readiness, #519/#545 directives/themes; binding and site
+  issues docs#18, py#12/#13/#14, ts#11, site#25–#28.
+- Added documentation records for DOT subset (#497), rejection policy (#553),
+  diagnostics/limits (#549), ELK layout lane decision (#546), MCP/Action
+  workflows, and site MCP/DIM/migration pages plus playground verification
+  metadata.
+
+## Previously completed
 
 - Native render options and version triple (etassia-rs #84/#86, etassia #538/#539, py #9/#10, ts #6/#7)
 - PlantUML theme-aware rendering; theme font-size parity for flowchart/sequence
