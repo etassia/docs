@@ -27,7 +27,9 @@ ignores so a pipeline can pin expected behaviour.
   Others are ignored; consumers needing arbitrary palettes should pass a
   custom Etassia theme (`theme:` hash/theme object) or extend the mapping.
 - **Mermaid 13 theme families** (`neo`, `neo-dark`, `classic`, `redux*`, `auto`):
-  mapping to Etassia built-ins is tracked in the Mermaid 13 theme parity issue.
+  mapped to the closest Etassia built-in palette (`default`, `dark`, `light`)
+  or `high_contrast` for `high_contrast`; the mapping is intentionally
+  lossless only at palette granularity.
 - **PlantUML preprocessor/theme constructs**: PlantUML skinparams and its
   Python preprocessor are separate notation workstreams, not Mermaid
   directives.
@@ -37,6 +39,8 @@ ignores so a pipeline can pin expected behaviour.
 ## Validation
 
 Directive cases participate in the golden corpus where they are valid Mermaid
-sources; Ruby and Rust directive parsing is covered by `theme_config_spec.rb`
-and Rust unit tests. Corpus/reference parity for the larger Mermaid 13
-directive surface is tracked by issues #519/#545 and #543.
+sources; Ruby and Rust directive parsing is covered by `theme_config_spec.rb`,
+the Rust directive unit tests and the four theme directive golden SVGs shared
+by Ruby, Rust, Python and TypeScript. Unsupported keys (including `look`) are
+ignored rather than changing colors or geometry; corpus/reference parity for
+the larger Mermaid 13 directive surface is tracked by #543.
