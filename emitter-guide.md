@@ -11,7 +11,8 @@ the worked example.
 
 The emitter reads the model it already holds. For an XML Schema corpus that
 is the Schema Object Model of lutaml-xsd; for a UML repository it is the
-XMI model of ea; for EXPRESS it is the lutaml-express repository. The
+XMI model of ea; for EXPRESS it is expressir (lutaml-express is archived and
+its parser delegates to Expressir::Express::Parser). The
 emitter never reads the raw `.xsd`/`.xmi`/`.exp` file itself, because the
 model has already resolved the semantics the file only implies — includes,
 redefinitions, type unification.

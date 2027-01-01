@@ -63,7 +63,7 @@ runtime.
 
 Model-derived diagrams do not enter as parsers. The authoritative parser
 of a schema family stays where the model lives — lutaml-xsd for XML
-Schema, lutaml-jsonschema for JSON Schema, ea for UML/XMI, lutaml-express
+Schema, lutaml-jsonschema for JSON Schema, ea for UML/XMI, expressir
 for EXPRESS — and the tool that holds the model emits a DIM document
 (section 2). Etassia stays parser-thin by design: two parsers claiming the
 same standard would be two opportunities to disagree.
