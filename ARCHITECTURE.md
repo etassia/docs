@@ -20,7 +20,7 @@ Every diagram, whatever its origin, travels the same road:
  source text                model (XSD, JSON Schema, UML, EXPRESS)
       |                            |
       v                            v
- notation registry           model tool (LutaML gem) emits DIM
+ notation registry           model tool (LutaML gem or expressir) emits DIM
  (claim + parse per family)        |
       |                            |
       +------------+---------------+
@@ -66,13 +66,22 @@ of a schema family stays where the model lives — lutaml-xsd for XML
 Schema, lutaml-jsonschema for JSON Schema, ea for UML/XMI, expressir
 for EXPRESS — and the tool that holds the model emits a DIM document
 (section 2). Etassia stays parser-thin by design: two parsers claiming the
-same standard would be two opportunities to disagree.
+same standard would be two opportunities to disagree. EXPRESS-G (ISO
+10303-11 Annex D) is emitted by expressir through the DIM 0.2 formation
+vocabulary (expressir#1055 entity level, expressir#1056 schema level and
+pages; `dim/examples/express-as-dim.json`).
 
 ### 2. The Diagram Interchange Model — the boundary
 
-DIM (specified in [dim/SPEC.md](dim/SPEC.md)) is the engine's interchange
-surface: a declarative graph — nodes with content, edges with semantic
-intent — as an ELK JSON superset. It is the compiler-IR pattern applied to
+DIM (specified in [dim/SPEC.md](dim/SPEC.md), schemas in
+[dim/dim-0.1.schema.json](dim/dim-0.1.schema.json) and
+[dim/dim-0.2.schema.json](dim/dim-0.2.schema.json)) is the engine's
+interchange surface: a declarative graph — nodes with content, edges with
+semantic intent — as an ELK JSON superset. DIM 0.2 is additive over 0.1:
+0.1 documents remain accepted and render byte-identically, while 0.2 adds
+the formation vocabulary (node shapes, line and endpoint styles,
+positioned labels, links, document metadata) that EXPRESS-G and other
+standards-shaped notations need. It is the compiler-IR pattern applied to
 diagrams: frontends (text notations, model-tool emitters) target one IR;
 the backend (layout + render) evolves independently of all of them. The
 emitter guide ([emitter-guide.md](emitter-guide.md)) walks through a

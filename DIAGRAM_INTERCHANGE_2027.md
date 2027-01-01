@@ -1,10 +1,13 @@
 # Diagram interchange in 2027
 
-DIM 0.1 is Etassia's interchange boundary between model-holding tools
-(XML Schema, JSON Schema, UML/XMI, EXPRESS) and deterministic layout +
-SVG rendering. It is intentionally a declarative graph of nodes with
-content blocks and edges with semantic styles, carried as an ELK JSON
-superset; positions are computed, never carried.
+DIM 0.1 and DIM 0.2 are Etassia's interchange boundary between
+model-holding tools (XML Schema, JSON Schema, UML/XMI, EXPRESS) and
+deterministic layout + SVG rendering. It is intentionally a declarative
+graph of nodes with content blocks and edges with semantic styles, carried
+as an ELK JSON superset; positions are computed, never carried. DIM 0.2 is
+additive over 0.1 (0.1 documents remain accepted unchanged) and adds the
+formation vocabulary ISO 10303-11 Annex D EXPRESS-G needs: node shapes,
+line and endpoint styles, positioned labels, links and document metadata.
 
 ## Relationship to other formats
 
@@ -25,7 +28,7 @@ superset; positions are computed, never carried.
   accepts a documented DOT subset as a notation and does not reimplement
   Graphviz layout algorithms.
 
-## What DIM 0.1 is not
+## What DIM is not
 
 Not a canvas format, not an ELK JSON-only document, not a model-repository
 format, and not a claim of OMG DI conformance. The JSON Schema and
