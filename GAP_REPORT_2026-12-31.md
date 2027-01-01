@@ -40,6 +40,12 @@ path.
   and branch coverage floor.
 - **Release train**: etassia 0.1.5, etassia-native 0.1.4, etassia-rs 0.2.3,
   elkr 0.2.1, etassia-py 0.1.3, etassia-ts 0.1.5.
+- **Mermaid 13 oracle (#543)**: oracle pinned to Mermaid 13.0.0 via the
+  DOM-free Node renderer (mermaid-cli/Puppeteer removed), oracle verdicts and
+  all scoreboards re-baked with `"oracle": "mermaid 13.0.0"`, layout parity
+  re-recorded (1588 cases, 0 hard failures), coverage matrix and compatibility
+  docs refreshed; deltas and declined Mermaid 13 types are recorded in
+  `ORACLE_MERMAID_13.md`.
 
 ## Release train (2027-01-01, owner-specified versions)
 
@@ -54,7 +60,6 @@ path.
 
 ## Still open
 
-- Mermaid 13 oracle re-pin and corpus/layout-parity rebake (#543).
 - Real-font metrics via fontist/fontisan with kerning/bold/italic and shared
   Ruby/Rust tables (#518, etassia-rs #89).
 
@@ -77,11 +82,8 @@ path.
 
 ## Remaining work (ordered by impact)
 
-1. **Mermaid 13 oracle** — replace the Mermaid 11 mmdc oracle with Mermaid
-   13.0.0's deterministic Node renderer and rebake corpus verdicts,
-   layout-parity references and scoreboards (#543).
-2. **Real font metrics** — regenerate pinned-face metrics with
+1. **Real font metrics** — regenerate pinned-face metrics with
    fontist/fontisan (hmtx, GPOS kerning, bold/italic, fallback tables),
    share them with Rust and refresh byte ratchets (#518, etassia-rs #89).
-3. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
+2. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
    0.1.5 / 0.2.1); future releases remain owner-versioned.
