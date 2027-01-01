@@ -38,25 +38,40 @@ path.
   specs, PlantUML set-directive narrowing, corpus verdict evidence refresh,
   docs comparison generated region, ER/flowchart layout-parity recognizers,
   and branch coverage floor.
+- **Release train**: etassia 0.1.5, etassia-native 0.1.4, etassia-rs 0.2.3,
+  elkr 0.2.1, etassia-py 0.1.3, etassia-ts 0.1.5.
+
+## Release train (2027-01-01, owner-specified versions)
+
+- Released through repository workflows and registry-verified:
+  etassia 0.1.5 (RubyGems), etassia-native 0.1.4 (RubyGems, five platform
+  gems), etassia 0.2.3 (crates.io), elkr 0.2.1 (crates.io), etassia 0.1.3
+  (PyPI, published-wheel audit passed on Linux/macOS/Windows), etassia 0.1.5
+  (npm with provenance; latest tag verified).
+- Python and TypeScript release binds ride the engine pin `5f4829f` (DIM 0.2
+  label/anchor fixes included) and their version-triple expectations were
+  updated from DIM 0.1 to 0.2.
 
 ## Still open
 
-- Mermaid 13 oracle re-pin and corpus rebake (#543).
+- Mermaid 13 oracle re-pin and corpus/layout-parity rebake (#543).
 - Real-font metrics via fontist/fontisan with kerning/bold/italic and shared
   Ruby/Rust tables (#518, etassia-rs #89).
-- Package releases for the post-0.1.4 changes (Ruby gem/native, Rust crates,
-  Python, TypeScript) remain pending an owner-specified version decision;
-  release-plz PRs etassia-rs#109 and elkr#20 remain open.
 
 ## Validation snapshot
 
-- Ruby CI: fast-lane and full-lane green on the main CI fix branch (`#598`,
-  merge `65e10acd`), including 19-job unit matrix, coverage floor, lint/debt,
-  conformance, docs build, links, pins, toolchains, and native-runtime.
-- Rust CI: `cargo test --workspace` green on main `effe087` (golden parity for
-  all 1,927 cases plus fresh Ruby-generated goldens; 15 DOT goldens
-  byte-identical; parse parity skips only the DOT translator type).
-- Docs CI: validate green on main `0684227` (DIM 0.2 spec/schema and DOT docs).
+- Ruby CI: green through the release train — main `8d63d54` fast-lane and
+  full-lane success (unit matrix, coverage floor, lint/debt, conformance,
+  docs, links, pins, toolchains, native-runtime), plus release workflow
+  preflight and publish success.
+- Rust CI: `cargo test --workspace` green on main `887c553`; golden parity for
+  all corpus cases, 15 DOT goldens byte-identical, DIM 0.2 tests green;
+  release-plz published etassia 0.2.3 and elkr 0.2.1.
+- Docs CI: validate green through `5475fd1` (DIM 0.2 spec/schema and DOT
+  fidelity docs).
+- Binding CI: Python main `c1131e4` and TypeScript main `2740f9e` green;
+  Python published-wheel audit and npm smoke matrix passed; native gem smoke
+  passed on Linux and macOS.
 - Determinism/version triple and opt-in SVG metadata are implemented across
   Ruby, Rust core/FFI/wasm, Python and TypeScript with local parity tests.
 
@@ -68,5 +83,5 @@ path.
 2. **Real font metrics** — regenerate pinned-face metrics with
    fontist/fontisan (hmtx, GPOS kerning, bold/italic, fallback tables),
    share them with Rust and refresh byte ratchets (#518, etassia-rs #89).
-3. **Release train** — pick exact versions and run the repository release
-   workflows for the four runtimes and elkr.
+3. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
+   0.1.5 / 0.2.1); future releases remain owner-versioned.
