@@ -15,6 +15,9 @@ The C ABI, wasm and native bindings report failures as JSON objects:
   not ported to the Rust runtime; bindings map it to `Unported`/`UnportedError`
   so callers can fall back to the Ruby reference.
 - `line` and `col` are 1-based when known, 0 otherwise.
+- `LimitError` is returned when the source exceeds the deterministic 16 MiB
+  default limit or the render option `max_source_bytes` (an integer in the FFI
+  and wasm options JSON), keeping excessive inputs away from parsers and the DIM reader.
 
 Ruby bindings expose the same taxonomy through `Etassia::Error` subclasses:
 `Engine::DiagramTypeError`, `Engine::PipelineError`, `Parser::ParseError`,
