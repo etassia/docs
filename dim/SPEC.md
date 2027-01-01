@@ -10,7 +10,7 @@ Etassia reads diagram sources through its notation registry: the Mermaid
 and PlantUML families claim and parse their own text. Diagrams, however,
 are also derived from models — XML Schema, JSON Schema, UML, EXPRESS — and
 the authoritative parsers of those models live in the LutaML stack
-(lutaml-xsd, lutaml-jsonschema, ea, lutaml-express), not inside the engine.
+(lutaml-xsd, lutaml-jsonschema, ea, expressir), not inside the engine.
 
 The Diagram Interchange Model (DIM) is the contract between those two
 worlds. A model tool walks its own object model, emits a DIM document, and
