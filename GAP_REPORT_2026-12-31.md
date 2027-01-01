@@ -1,4 +1,4 @@
-# Etassia gap report — 2027-01-01
+# Etassia gap report — 2027-01-02
 
 ## Positioning
 
@@ -10,8 +10,26 @@ DOT + DIM in one engine, SVG Tiny 1.2 / Metanorma conformance, and
 accessible static SVG with no browser, JVM or JS evaluation in the render
 path.
 
-## Completed (through 2027-01-01)
+## Completed (through 2027-01-02)
 
+- **D2 0.12 and Structurizr DSL**: new notations in the Ruby reference
+  (etassia#606), Rust engine (etassia-rs#128), and the Python and TypeScript
+  bindings, with 11 new goldens (6 D2, 5 Structurizr; corpus 1,950 cases)
+  byte-identical across Ruby, Rust, Python and TypeScript. D2 supports
+  shapes, containers, connections and chains, labels, quoted keys, classes,
+  styles, directions, sql-table fields, sequence layout and d2-config
+  accessibility metadata; Structurizr translates workspace/model/views to
+  Mermaid C4 with systemLandscape, systemContext, container, component and
+  dynamic views, groups/boundaries, include/exclude and hierarchical
+  identifiers. Documented subsets: D2 globs/imports/layers/scenarios/grids
+  are not applied; Structurizr styles/themes/`!include`/scripts/plugins are
+  not applied and the first renderable view is rendered. Ruby and Rust
+  detection claims and parse errors are aligned, and docs#39 records the
+  notations and architecture.
+- **News audit (site#35)**: both 800+ word etassia.org blog posts now address
+  the reader (you/your, we) and the blog layout emits BlogPosting and
+  BreadcrumbList JSON-LD with timezone-qualified `datePublished`/`dateModified`,
+  author, publisher, image and `mainEntityOfPage`; CI green, merged `d204667`.
 - Released and registry-verified: etassia 0.1.4 (RubyGems), etassia-native
   0.1.3 (RubyGems), etassia 0.2.2 (crates.io), etassia 0.1.2 (PyPI with
   audit), etassia 0.1.4 (npm).
@@ -57,16 +75,17 @@ path.
   studio, not a diagram competitor), and `docs#37` syncs DIM 0.2 Annex D
   wording with etassia-rs#124.
 
-## Release train (2027-01-01, owner-specified versions)
+## Release train (2027-01-02, owner-specified versions)
 
 - Released through repository workflows and registry-verified:
-  etassia 0.1.5 (RubyGems), etassia-native 0.1.4 (RubyGems, five platform
-  gems), etassia 0.2.3 (crates.io), elkr 0.2.1 (crates.io), etassia 0.1.3
-  (PyPI, published-wheel audit passed on Linux/macOS/Windows), etassia 0.1.5
+  etassia 0.1.6 (RubyGems), etassia-native 0.1.5 (RubyGems, five platform
+  gems), etassia 0.2.4 (crates.io), elkr 0.2.2 (crates.io), etassia 0.1.4
+  (PyPI, published-wheel audit passed on Linux/macOS/Windows), etassia 0.1.6
   (npm with provenance; latest tag verified).
-- Python and TypeScript release binds ride the engine pin `5f4829f` (DIM 0.2
-  label/anchor fixes included) and their version-triple expectations were
-  updated from DIM 0.1 to 0.2.
+- Python and TypeScript release binds ride the engine pin `0c24c64`
+  (etassia 0.2.4: D2/Structurizr notations, detection parity and real-font
+  metrics). etassia 0.2.4 and etassia-native 0.1.5 supersede the previous
+  train's 0.2.3 / 0.1.4; elkr 0.2.2 supersedes 0.2.1.
 
 ## Still open
 
@@ -75,26 +94,34 @@ path.
 
 ## Validation snapshot
 
-- Ruby CI: green through the release train — main `8d63d54` fast-lane and
-  full-lane success (unit matrix, coverage floor, lint/debt, conformance,
-  docs, links, pins, toolchains, native-runtime), plus release workflow
-  preflight and publish success.
-- Rust CI: `cargo test --workspace` green on main `887c553`; golden parity for
-  all corpus cases, 15 DOT goldens byte-identical, DIM 0.2 tests green;
-  release-plz published etassia 0.2.3 and elkr 0.2.1.
-- Docs CI: validate green through `5475fd1` (DIM 0.2 spec/schema and DOT
-  fidelity docs).
-- Binding CI: Python main `c1131e4` and TypeScript main `2740f9e` green;
-  Python published-wheel audit and npm smoke matrix passed; native gem smoke
-  passed on Linux and macOS.
-- Determinism/version triple and opt-in SVG metadata are implemented across
-  Ruby, Rust core/FFI/wasm, Python and TypeScript with local parity tests.
+- Ruby CI: feature PR #606 merged at `fdb7b466` and release PR #605 at
+  `2267eef0`; full-lane checks passed (coverage, lint/debt, conformance, docs,
+  links, pins, toolchains, scoreboard baseline, native-runtime), with the
+  coverage job green and local unit evidence of 22,757 examples, 0 failures,
+  line coverage 99.51% and branch coverage 97.22%. The release workflow
+  publishes etassia 0.1.6 from `2267eef0`.
+- Rust CI: etassia-rs #129 merged `0c24c64` with `cargo test --workspace`
+  green (1,950 golden cases, 0 mismatches); release-plz published etassia
+  0.2.4 (`etassia-v0.2.4`). elkr 0.2.2 is published (`v0.2.2`). The native
+  bump PR #131 merged `f1a2967` and the release workflow published
+  etassia-native 0.1.5 (`v0.1.5`) after cross-builds and smoke tests passed.
+- Docs CI: PR #39 validate green for the D2/Structurizr/architecture notation
+  documentation; this gap report update rides the same branch.
+- Binding CI: Python PR #27 merged `ca11fb4`; the PyPI 0.1.4 release passed
+  its published-wheel audit on Linux, macOS and Windows. TypeScript PR #26
+  merged `02d7bb8`; npm 0.1.6 published with provenance and is the latest tag.
+  Both bindings pin engine commit `0c24c64`. Local parity: Python 35 passed,
+  1 skipped; TypeScript 22 tests passed, including byte-identical output for
+  all 1,950 golden cases (1,932 matched, 18 expected Unported fallbacks).
+- Site: PR #35 merged `d204667`; the 2027-01-01 news-audit fixes (reader
+  address and BlogPosting/BreadcrumbList JSON-LD) are live with Astro check,
+  build, conformance check and tests green.
 
 ## Remaining work (ordered by impact)
 
-1. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
-   0.1.5 / 0.2.1); future releases remain owner-versioned pending the owner's
-   exact next versions.
-2. **Future scope** — D2/Structurizr input parity and full complex-script
-   shaping remain product decisions outside the closed issues; DesignCraft is
-   covered as an adjacent publishing competitor in `DESIGNCRAFT_AUDIT.md`.
+1. **Release train** — done for 2027-01-02 (etassia 0.1.6, etassia-native
+   0.1.5, etassia 0.2.4, elkr 0.2.2, etassia 0.1.4, etassia 0.1.6); future
+   releases remain owner-versioned pending the owner's exact next versions.
+2. **Future scope** — full complex-script shaping remains a product decision
+   outside the closed issues; DesignCraft is covered as an adjacent
+   publishing competitor in `DESIGNCRAFT_AUDIT.md`.

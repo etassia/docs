@@ -7,10 +7,10 @@ text or as a model — can be drawn as a diagram: laid out by deterministic
 engines, rendered to the same bytes on every runtime, and reproducible for
 as long as the source survives.
 
-Mermaid, PlantUML, Graphviz DOT and model-derived DIM are the syntax
-families the engine carries today. They are instances, not the definition.
-The definition is the layer beneath them, and this document describes that
-layer.
+Mermaid, PlantUML, Graphviz DOT, D2, Structurizr and model-derived DIM are
+the syntax families the engine carries today. They are instances, not the
+definition. The definition is the layer beneath them, and this document
+describes that layer.
 
 ## The pipeline
 
@@ -50,16 +50,17 @@ released as such.
 
 The registry is the engine's front door. A notation is any object that
 claims a source, parses it, and names the diagram types it carries; the
-Mermaid, PlantUML and DOT families are members, and a new family is a
-registration rather than a change to the engine. Text families are parsed
-by the engine's own grammar artifacts (compiled ahead of time and
-checksummed, so parsing does not drift between deployments). Mermaid and
-PlantUML run through their grammar-backed parsers; the DOT notation parses
-the common digraph/graph subset and translates it onto the deterministic
-flowchart engine, documenting its supported subset rather than claiming
-Graphviz layout algorithms. PlantUML and DOT ship as registration-level
-notations and are available through the Ruby reference and the Rust
-runtime.
+Mermaid, PlantUML, Graphviz DOT, D2 and Structurizr families are members,
+and a new family is a registration rather than a change to the engine.
+Text families are parsed by the engine's own grammar artifacts (compiled
+ahead of time and checksummed, so parsing does not drift between
+deployments). Mermaid and PlantUML run through their grammar-backed
+parsers; the DOT, D2 and Structurizr notations translate their supported
+subsets onto the deterministic flowchart, sequence and C4 engines,
+documenting each subset rather than claiming the upstream layout
+algorithms. PlantUML and the translating notations ship as
+registration-level notations and are available through the Ruby reference
+and the Rust runtime.
 
 Model-derived diagrams do not enter as parsers. The authoritative parser
 of a schema family stays where the model lives — lutaml-xsd for XML
