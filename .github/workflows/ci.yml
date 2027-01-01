@@ -17,7 +17,10 @@ jobs:
         with:
           node-version: "22"
       # Every JSON example and schema in the repository must parse, and the
-      # examples must validate against the schema they document.
+      # examples must validate against the schema they document: every
+      # example against the current DIM 0.2 schema (which accepts DIM 0.1
+      # documents unchanged), and every dim 0.1 example additionally against
+      # the frozen DIM 0.1 schema.
       - run: npm install --no-save ajv
       - run: |
           set -e
@@ -25,11 +28,18 @@ jobs:
             const fs = require('fs');
             const Ajv = require('ajv');
             const ajv = new Ajv({ strict: false });
-            const schema = JSON.parse(fs.readFileSync('dim/dim-0.1.schema.json', 'utf8'));
-            const validate = ajv.compile(schema);
+            const schema02 = JSON.parse(fs.readFileSync('dim/dim-0.2.schema.json', 'utf8'));
+            const schema01 = JSON.parse(fs.readFileSync('dim/dim-0.1.schema.json', 'utf8'));
+            const validate02 = ajv.compile(schema02);
+            const validate01 = ajv.compile(schema01);
             for (const f of fs.readdirSync('dim/examples')) {
+              if (!f.endsWith('.json')) continue;
               const doc = JSON.parse(fs.readFileSync('dim/examples/' + f, 'utf8'));
-              if (!validate(doc)) { console.error(f, validate.errors); process.exit(1); }
-              console.log('ok:', f);
+              if (!validate02(doc)) { console.error('dim-0.2:', f, validate02.errors); process.exit(1); }
+              if (doc.dim === '0.1' && !validate01(doc)) {
+                console.error('dim-0.1:', f, validate01.errors);
+                process.exit(1);
+              }
+              console.log('ok:', f, '(dim ' + doc.dim + ')');
             }
           "

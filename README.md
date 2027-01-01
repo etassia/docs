@@ -13,8 +13,9 @@ holds the documents that define that pipeline and its contracts.
 | Path | What it defines |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The vision, the four layers, the pipeline, and the repository map |
-| [dim/SPEC.md](dim/SPEC.md) | The Diagram Interchange Model 0.1: the boundary between model-holding tools and the engine |
-| [dim/dim-0.1.schema.json](dim/dim-0.1.schema.json) | The DIM 0.1 JSON Schema (draft-07) |
+| [dim/SPEC.md](dim/SPEC.md) | The Diagram Interchange Model (DIM 0.2, with DIM 0.1 accepted unchanged): the boundary between model-holding tools and the engine |
+| [dim/dim-0.2.schema.json](dim/dim-0.2.schema.json) | The DIM 0.2 JSON Schema (draft-07); also validates DIM 0.1 documents |
+| [dim/dim-0.1.schema.json](dim/dim-0.1.schema.json) | The frozen DIM 0.1 JSON Schema (draft-07) |
 | [dim/examples/](dim/examples/) | Worked DIM documents |
 | [notations/](notations/) | The status page of each syntax family the engine carries |
 | [emitter-guide.md](emitter-guide.md) | How a model tool emits DIM: a worked XML Schema example |

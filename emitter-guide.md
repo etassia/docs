@@ -30,9 +30,15 @@ hierarchies, `RIGHT` for message flows.
 ## Step 3: emit DIM
 
 Each model element becomes a DIM node with `content` blocks; each
-relationship becomes an edge with a semantic `style`; the document carries
-the `notation` identifier of the family and the layout options. The engine
-computes every position; the emitter never sets an `x` or a `y`.
+relationship becomes an edge with a semantic `style` (DIM 0.1) and, when
+the drawn formation needs it, the DIM 0.2 formation members — node
+`shape`/`stroke`/`bars`/`frame`/`divider`, edge `line`/`ends`, positioned
+`labels`, and `link`. The document carries the `dim` version, the
+`notation` identifier of the family, optional `title`/`description`
+metadata (DIM 0.2), and the layout options. New emitters emit `dim: "0.2"`
+when they use the 0.2 vocabulary; DIM 0.1 documents remain accepted and
+render byte-identically. The engine computes every position; the emitter
+never sets an `x` or a `y`.
 
 ### The worked example
 
@@ -54,7 +60,9 @@ The source schema:
 </xs:complexType>
 ```
 
-The DIM document the emitter produces:
+The DIM document the emitter produces (a DIM 0.1 document — still valid
+and rendered byte-identically; a DIM 0.2 emitter stamps `"dim": "0.2"` and
+may add the formation vocabulary below):
 
 ```json
 {
@@ -112,6 +120,38 @@ The DIM document the emitter produces:
 }
 ```
 
+## The DIM 0.2 formation vocabulary
+
+DIM 0.1 can express boxes and five semantic edge styles; ISO 10303-11
+Annex D (EXPRESS-G) needs more drawing formations, and DIM 0.2 adds
+generic ones (specified in `dim/SPEC.md` §3.4–3.7). They name what is
+drawn, never a parser type or a pixel value. The complete vocabulary is
+short:
+
+| Where | Member | Values (default first unless noted) |
+|---|---|---|
+| Node | `shape` | `"rect"` (default), `"rounded"`, `"ellipse"` |
+| Node | `stroke` | `"solid"` (default), `"dashed"` |
+| Node | `bars` | `"none"` (default), `"left"`, `"right"` — double vertical rule inside the edge |
+| Node | `frame` | `"none"` (default), `"solid"`, `"dashed"` — enclosing rectangular frame |
+| Node | `divider` | boolean (default `false`) — header rule, first content line above it |
+| Node, edge | `link` | `{ "href", "title"?, "target"? }` — wraps the ink in `<a href>` |
+| Edge | `line` | `"solid"` (default), `"dashed"`, `"thick"` |
+| Edge | `ends` | `{ "source"?, "target"? }` with `"none"` (omitted), `"open-circle"`, `"open-arrow"`; supersedes `style`-derived markers |
+| Edge | `labels[]` | `{ "text", "placement": "source"\|"middle"\|"target" or 0.0–1.0, "side": "above"\|"below"\|"left"\|"right", "offset"?, "role"?, "width"?, "height"? }` |
+| Document | `title`, `description` | optional strings → `<title>` and `<desc>` of the root `<svg>` |
+
+`style` and `label` remain for notation-neutral intent and DIM 0.1
+compatibility. The EXPRESS-G mapping — entity and type boxes via
+`stroke`/`bars`, subtype-constraint ellipse, schema header via `divider`,
+page reference via `rounded`, inter-schema reference via `rounded` +
+`frame`, attribute/subtype lines via `line` + `ends`, role/cardinality/
+inverse markers via `labels` — is tabulated field by field in
+`dim/SPEC.md` §3.4–3.6, and exercised in
+`dim/examples/express-as-dim.json`. Endpoint glyphs are drawn as SVG
+primitives; DIM 0.2 output must pass the SVG Tiny 1.2 / RFC 7996 profile
+(`dim/SPEC.md` §6).
+
 ## Step 4: hand it to the engine
 
 The engine consumes the document over its C ABI as
@@ -123,36 +163,46 @@ artifact.
 
 Two of the pieces in this guide already exist as code. The
 `Etassia::Dim` module in the [etassia](https://github.com/etassia/etassia)
-gem is the DIM 0.1 model on lutaml (the gem formerly named lutaml-model) —
-build a `Dim::Document`, and
-`render` serializes it and hands it to the native engine. And the first
-emitter is real: `Lutaml::Xsd::DimExporter` in
+gem is the DIM 0.2 model on lutaml (the gem formerly named lutaml-model):
+it reads DIM 0.1 documents unchanged, builds DIM 0.2 documents by default
+when given the new formation fields, and `render` serializes the document
+and hands it to the native engine. And the emitters are real:
+`Lutaml::Xsd::DimExporter` in
 [lutaml-xsd](https://github.com/lutaml/lutaml-xsd) walks a parsed schema
-and produces the document this guide describes.
+and produces the DIM 0.1 document this guide describes; EXPRESS-G is owned
+by expressir (`Expressir::Express::ExpressgExporter`, with the DIM 0.2
+Annex D emitter tracked in expressir#1055 and schema-level/page diagrams
+in expressir#1056).
 
 ## Accessibility metadata and figure semantics
 
 DIM content blocks describe what a node shows (`title`, `member`,
 `stereotype`, `note`) and the engine renders accessible static SVG:
 `role="img"` on the document, ARIA references when title/description are
-present, and `<title>`/`<desc>` children. The renderer selects
-`role="img"` deliberately: a static figure has one accessible name and
-description, which matches how standards documents and PDF pipelines
-consume figures; it flattens child shapes for assistive technology, so
+present, and `<title>`/`<desc>` children. DIM 0.2 carries the accessible
+name and description explicitly as document `title` and `description`
+(rendered as `<title>` and `<desc>`). The renderer selects `role="img"`
+deliberately: a static figure has one accessible name and description,
+which matches how standards documents and PDF pipelines consume figures;
+it flattens child shapes for assistive technology, so
 explorable/interactive diagrams are a different contract.
 
 Emitters should carry accessible names and descriptions through the
-figure metadata/title path rather than injecting raw SVG or HTML. Link
-metadata is emitted as href anchors for Mermaid click/link actions and
-PlantUML `[[url]]` link text; callbacks are never executed. Keep
-figure metadata alongside the DIM content blocks so publishing pipelines
-can map it into document semantic XML.
+document `title`/`description` members (DIM 0.2) and the figure
+metadata/title path rather than injecting raw SVG or HTML. Link metadata
+is emitted as href anchors for Mermaid click/link actions, PlantUML
+`[[url]]` link text, and DIM 0.2 `link` objects on nodes and edges;
+callbacks are never executed. Keep figure metadata alongside the DIM
+content blocks so publishing pipelines can map it into document semantic
+XML.
 
 ## The styling boundary
 
 The emitter carries no colors, fonts, or pixel choices. The semantic edge
 styles (`association`, `generalization`, `composition`, `dependency`,
-`reference`) and the content roles (`title`, `member`, `stereotype`,
-`note`) are the entire styling vocabulary, and the renderer maps them to
-its theme. One document therefore draws consistently in every theme, and a
-theme change never touches an emitter.
+`reference`), the DIM 0.2 formation vocabulary (`shape`, `stroke`,
+`bars`, `frame`, `divider`, `line`, `ends`, label `side`) and the content
+roles (`title`, `member`, `stereotype`, `note`) are the entire styling
+vocabulary, and the renderer maps them to its theme. One document
+therefore draws consistently in every theme, and a theme change never
+touches an emitter.

@@ -4,7 +4,7 @@ A rendered diagram is reproducible within one **version triple**:
 
 | Member | Meaning | Example |
 |---|---|---|
-| document | DIM document/interchange version the engine speaks | `0.1` |
+| document | DIM document/interchange version the engine speaks (`0.2`; DIM 0.1 documents remain accepted and render byte-identically) | `0.2` |
 | layout_engine | layout crate and algorithm used for placement/routing | `elkr`, `0.2.0`, `layered` |
 | renderer | rendering engine version and runtime that produced the bytes | `etassia`, `0.2.1`, `rust` |
 
@@ -17,7 +17,10 @@ nested `triple` object. The Ruby reference exposes `Etassia::VersionTriple`,
 ## Rules
 
 1. **A change to any member is a rendering change.** It requires a new
-   renderer, layout or document version in the triple.
+   renderer, layout or document version in the triple. DIM 0.2 is a
+   document-version change: the triple reports document `0.2`, while
+   0.1 documents remain accepted and render byte-identically through the
+   0.1 renderer (`dim/SPEC.md` §2.1 and §4).
 2. **Byte identity holds within one triple on one platform.** Host libm
    behavior can move coordinates between macOS, Linux and Windows; the
    platform is part of a pinned build environment.
