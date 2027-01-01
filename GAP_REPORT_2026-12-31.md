@@ -1,4 +1,4 @@
-# Etassia SOTA gap report — 2026-12-31
+# Etassia gap report — 2026-12-31
 
 ## Positioning
 
@@ -49,7 +49,7 @@ path.
   fixtures (#91), structured diagnostics/limits through C ABI/wasm (#92), and
   cargo-fuzz targets (#94).
 - Graphviz 16.1.3 DOT/LML fidelity corpus (#555).
-- Full benchmark re-baseline across current SOTA list (#547).
+- Full benchmark re-baseline across the current reference-engine list (#547).
 
 ## Previously completed
 
