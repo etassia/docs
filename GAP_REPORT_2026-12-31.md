@@ -46,6 +46,16 @@ path.
   re-recorded (1588 cases, 0 hard failures), coverage matrix and compatibility
   docs refreshed; deltas and declined Mermaid 13 types are recorded in
   `ORACLE_MERMAID_13.md`.
+- **Real-font metrics (#518, etassia-rs #89)**: TextMeasurement advance and
+  GPOS/kern tables generated from pinned fonts through fontisan for Arial,
+  Trebuchet, DejaVu and Times in Regular, Bold, Italic and Bold Italic; kerning
+  applied by default for Arial/Trebuchet/Times and opt-in for DejaVu; Rust
+  tables, bit-exact text parity and golden corpus updated, with a new
+  kerning/CJK/emoji golden; layout parity re-measured and the reviewed
+  `config/font-metrics.yml` pin is the font-metric witness in the scoreboard
+  guard. `docs#36` adds the DesignCraft competitive audit (adjacent DTP
+  studio, not a diagram competitor), and `docs#37` syncs DIM 0.2 Annex D
+  wording with etassia-rs#124.
 
 ## Release train (2027-01-01, owner-specified versions)
 
@@ -60,8 +70,8 @@ path.
 
 ## Still open
 
-- Real-font metrics via fontist/fontisan with kerning/bold/italic and shared
-  Ruby/Rust tables (#518, etassia-rs #89).
+- No open correctness issues in the Etassia repositories; future releases
+  remain owner-versioned.
 
 ## Validation snapshot
 
@@ -82,8 +92,9 @@ path.
 
 ## Remaining work (ordered by impact)
 
-1. **Real font metrics** — regenerate pinned-face metrics with
-   fontist/fontisan (hmtx, GPOS kerning, bold/italic, fallback tables),
-   share them with Rust and refresh byte ratchets (#518, etassia-rs #89).
-2. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
-   0.1.5 / 0.2.1); future releases remain owner-versioned.
+1. **Release train** — done for 2027-01-01 (0.1.5 / 0.1.4 / 0.2.3 / 0.1.3 /
+   0.1.5 / 0.2.1); future releases remain owner-versioned pending the owner's
+   exact next versions.
+2. **Future scope** — D2/Structurizr input parity and full complex-script
+   shaping remain product decisions outside the closed issues; DesignCraft is
+   covered as an adjacent publishing competitor in `DESIGNCRAFT_AUDIT.md`.
