@@ -21,10 +21,35 @@ path.
   #557 `--dump-dim`, #558 SVG 2 readiness, #561 cross-runtime parity,
   #562 release readiness, #519/#545 directives/themes; binding and site
   issues docs#18, py#12/#13/#14, ts#11, site#25–#28.
+- Closed #515 after generating 419 missing Mermaid reference SVGs, regenerating
+  stale gantt/mindmap references, fixing C4 parameter ordering and state
+  `accTitle`, and refreshing `scoreboard/layout-parity.json`: 1590 cases,
+  0 hard failures, 176 analog cases.
+- Closed #544 after upgrading the PlantUML oracle to 1.2026.10 with pinned
+  Java 26.0.2/Graphviz 15.1.1, re-baking 288 verdicts, refreshing scoreboards
+  and parity ledgers; PlantUML corpus now passes all oracle-valid cases across
+  all 15 kinds.
+- Closed #430 after clearing stale coverage-matrix gaps (flowchart-elk carried;
+  no BPMN factory in the pinned 1.2026.10 jar).
+- Closed #556 with opt-in SVG metadata (`data-etassia-svg-sha256` and
+  `data-etassia-version-triple`) across Rust core/FFI/wasm, Ruby engine/CLI,
+  Python and TypeScript wrappers, with tests and docs.
 - Added documentation records for DOT subset (#497), rejection policy (#553),
   diagnostics/limits (#549), ELK layout lane decision (#546), MCP/Action
-  workflows, and site MCP/DIM/migration pages plus playground verification
-  metadata.
+  workflows, and site MCP/DIM/migration/benchmarks pages plus playground
+  verification metadata. Added TypeScript snapshot helpers and gzip bundle
+  budget; updated site/TS benchmark snapshot vs Mermaid 13.0.0.
+
+## Still open at this snapshot
+
+- Mermaid 13 oracle re-pin and corpus rebake (#543).
+- Real-font metrics via fontist/fontisan with kerning/bold/italic and shared
+  Ruby/Rust tables (#518, etassia-rs #89).
+- ELK lane golden parity/DIM layout coverage (#90), Rust DOT follow-up shared
+  fixtures (#91), structured diagnostics/limits through C ABI/wasm (#92), and
+  cargo-fuzz targets (#94).
+- Graphviz 16.1.3 DOT/LML fidelity corpus (#555).
+- Full benchmark re-baseline across current SOTA list (#547).
 
 ## Previously completed
 
