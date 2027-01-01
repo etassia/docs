@@ -35,3 +35,18 @@ Relation to reproducible-build conventions: the triple is the
 diagram-domain counterpart to pinning tool versions and timestamps; a
 pipeline may additionally set `SOURCE_DATE_EPOCH` and pin both the engine
 package and the layout/docs versions.
+
+## Opt-in SVG metadata
+
+All runtimes accept an opt-in `metadata: true` render option (Ruby
+`Engine#render` / `etassia render --metadata`, Rust `RenderOptions`,
+FFI/wasm options JSON, Python `render(options={"metadata": True})`,
+TypeScript `renderWithOptions(..., { metadata: true })`). It injects two
+root `<svg>` attributes:
+
+- `data-etassia-svg-sha256` — hex SHA-256 of the SVG bytes before injection;
+- `data-etassia-version-triple` — XML-escaped compact JSON version triple.
+
+Default rendering (flag omitted/false) is unchanged byte-for-byte. The
+attributes are computed from the same pre-injection SVG and triple reported by
+`etassia_version`, so the embedded hash verifies the drawing and provenance.
