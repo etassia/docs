@@ -7,7 +7,7 @@ single-machine ratio as a general performance guarantee.
 === Ruby reference vs Mermaid 13
 
 Hardware: Apple M5 Max, 36 GB, macOS 27.2 (arm64), Ruby 4.1.0, Node 26.15.1.
-Compared: Etassia 0.1.6 Ruby reference renderer and Mermaid 13.0.0 through its
+Compared: Etassia 0.3.7 Ruby reference renderer and Mermaid 13.0.0 through its
 deterministic, DOM-free Node API (no Chromium or browser process).
 
 Method (`bundle exec rake benchmark:compare` in the `etassia` gem): in-process
@@ -19,45 +19,45 @@ deterministic diagrams after one warm-up pass; peak RSS is measured with
 
 [cols="3,3,3"]
 |===
-|Metric |Etassia 0.1.6 (Ruby reference) |Mermaid 13.0.0 (deterministic Node)
+|Metric |Etassia 0.3.7 (Ruby reference) |Mermaid 13.0.0 (deterministic Node)
 
 |Warm median, flowchart
-|8.95 ms (p95 11.81 ms)
-|0.252 ms (p95 0.55 ms)
+|8.41 ms (p95 11.03 ms)
+|0.214 ms (p95 0.55 ms)
 
 |Warm median, sequence
-|4.47 ms (p95 6.11 ms)
-|0.118 ms (p95 0.31 ms)
+|4.38 ms (p95 4.87 ms)
+|0.104 ms (p95 0.28 ms)
 
 |Warm median, class
-|4.26 ms (p95 5.88 ms)
-|0.126 ms (p95 0.53 ms)
+|4.15 ms (p95 4.91 ms)
+|0.121 ms (p95 0.28 ms)
 
 |Warm median, gantt
-|4.92 ms (p95 6.30 ms)
-|0.153 ms (p95 0.37 ms)
+|4.72 ms (p95 5.57 ms)
+|0.145 ms (p95 0.35 ms)
 
 |Warm median, pie
-|2.10 ms (p95 2.90 ms)
-|0.056 ms (p95 0.15 ms)
+|1.92 ms (p95 2.68 ms)
+|0.049 ms (p95 0.17 ms)
 
 |Batch (50 deterministic diagrams, one timed pass)
-|270.65 ms total; 184.7 diagrams/sec
-|8.55 ms total; 5845.6 diagrams/sec
+|253.02 ms total; 197.6 diagrams/sec
+|6.53 ms total; 7654.5 diagrams/sec
 
 |Fresh-process startup (average of 5 runs)
-|1.342 s
-|83.32 ms
+|1.404 s
+|82.6 ms
 
 |Peak resident set size
-|124.5 MiB
-|62.4 MiB
+|122.4 MiB
+|61.9 MiB
 |===
 
-Across the five sample diagram types the Ruby reference was 35.3x slower than
+Across the five sample diagram types the Ruby reference was 37.1x slower than
 Mermaid's deterministic Node API on median warm render (average of per-type
-median ratios), 31.6x slower on the 50-diagram batch pass and 16.1x slower on
-fresh-process startup. Peak RSS was 124.5 MiB vs 62.4 MiB. The full generated
+median ratios), 38.7x slower on the 50-diagram batch pass and 17.0x slower on
+fresh-process startup. Peak RSS was 122.4 MiB vs 61.9 MiB. The full generated
 report with per-type p95, environment metadata and raw JSON lives at
 `etassia/docs/PERFORMANCE_BENCHMARK.adoc` and
 `etassia/docs/performance-benchmark.json`.
@@ -65,8 +65,8 @@ report with per-type p95, environment metadata and raw JSON lives at
 === wasm binding vs Mermaid 13
 
 Hardware: Apple M5 Max, 36 GB, macOS 27.2 (arm64), Node 26.15.1. Compared:
-published npm package `etassia@0.1.6` (wasm engine 0.2.4, pinned commit
-`0c24c64`) and Mermaid 13.0.0 deterministic Node API.
+published npm package `etassia@0.3.7` (wasm engine 0.3.0, pinned commit
+`74b0f60`) and Mermaid 13.0.0 deterministic Node API.
 
 Method (`etassia-ts/scripts/benchmark.mjs`): each engine runs in a fresh Node
 process; timings use 2 warm-up rounds and 5 timed rounds of 100 distinct
@@ -78,48 +78,48 @@ separately; batch is one pass over 100 distinct diagrams; RSS is
 
 [cols="3,3,3"]
 |===
-|Metric |Etassia 0.1.6 (wasm) |Mermaid 13.0.0 (deterministic Node)
+|Metric |Etassia 0.3.7 (wasm) |Mermaid 13.0.0 (deterministic Node)
 
 |Module import
-|11.27 ms
-|8.11 ms
+|12.15 ms
+|9.24 ms
 
 |First render (cold, incl. engine init)
-|19.96 ms
-|18.95 ms
+|19.27 ms
+|22.14 ms
 
 |Warm median
-|0.251 ms
-|0.076 ms
+|0.123 ms
+|0.066 ms
 
 |Warm p95
-|0.275 ms
-|0.270 ms
+|0.148 ms
+|0.126 ms
 
 |Warm mean
-|0.255 ms
-|0.099 ms
+|0.126 ms
+|0.075 ms
 
 |Batch (100 distinct diagrams, one timed pass)
-|27.14 ms; 3684.7 diagrams/sec
-|10.39 ms; 9628.1 diagrams/sec
+|14.11 ms; 7085.4 diagrams/sec
+|9.28 ms; 10777.8 diagrams/sec
 
 |RSS after warm rounds
-|74.6 MB
-|89.4 MB
+|89.1 MB
+|86.1 MB
 
 |Published wasm artifact
-|12,663,226 raw / 3,465,895 gzip bytes
+|11,202,409 raw / 3,326,344 gzip bytes
 |Mermaid 13.0.0 npm tree
 |===
 
-The published 0.1.6 wasm binding is slower than Mermaid 13 on median warm
-render and batch throughput but has a lower warm p95 in this run and lower RSS
-after warm rounds. Optimisations merged after 0.1.6 (render-state caching,
-allocation-free SVG serialization, static regexes and LTO release profile in
-`etassia-rs`, plus wrapper buffer reuse in `etassia-ts`) are benchmarked by the
-same harness for the next release; they are not claimed here as 0.1.6
-measurements.
+The published 0.3.7 wasm binding is slower than Mermaid 13 on median warm
+render, warm p95 and batch throughput in this run; it has a slightly lower
+first-render time (19.27 ms vs 22.14 ms) and higher RSS after warm rounds
+(89.1 MB vs 86.1 MB). The optimisations included in engine 0.3.0 (render-state
+caching, allocation-free SVG serialization, static regexes and LTO release
+profile in `etassia-rs`, plus wrapper buffer reuse in `etassia-ts`) are now
+shipped and measured here.
 
 === Rust native vs Ruby reference
 
