@@ -123,7 +123,7 @@ The engine exposes one C ABI: `etassia_render` (with an optional JSON
 render-options argument for notation, theme, layout engine, today and
 verbose), `etassia_detect`, `etassia_free`, `etassia_render_dim` for DIM
 documents, and `etassia_version` / `etassia_version_triple` for the version
-triple. Ruby reaches it through the compiled `etassia-native` gem, Python
+triple. Ruby reaches it through platform builds of the `etassia` gem, Python
 through ctypes, JavaScript through WebAssembly (exports include
 `etassia_render_options`, `etassia_version`, `etassia_version_triple`),
 Rust through the crate. Every runtime is first-class; no ecosystem is asked
